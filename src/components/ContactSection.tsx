@@ -1,0 +1,57 @@
+import { Phone, MessageSquare, Video, Mail } from "lucide-react";
+
+export default function ContactSection() {
+  return (
+    <section id="contact" className="w-full bg-white py-16 px-4 md:px-10 lg:px-20">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        
+        {/* Left Content */}
+        <div>
+          <h2 className="text-orange-400 font-bold text-base mb-2">Our Contact Us</h2>
+          <h2 className="text-2xl md:text-3xl font-extrabold text-blue-950 mb-3">
+            Easy to contact us
+          </h2>
+          <p className="text-gray-600 mb-8 max-w-md text-sm leading-relaxed">
+            We always ready to help by providing the best services for you.
+            We believe a good place to live can make your life better.
+          </p>
+
+          {/* Contact Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {[
+              { icon: <Phone className="text-blue-600 w-2 h-2" />, title: "Call", action: "Call now" },
+              { icon: <MessageSquare className="text-blue-600 w-2 h-2" />, title: "Chat", action: "Chat now" },
+              { icon: <Video className="text-blue-600 w-2 h-2" />, title: "Video Call", action: "Video Call now" },
+              { icon: <Mail className="text-blue-600 w-2 h-2" />, title: "Message", action: "Message now" },
+            ].map((item, i) => (
+              <div
+                key={i}
+                className="border rounded-lg p-3 shadow-sm bg-white hover:shadow-md hover:scale-105 transition-transform duration-300 ease-in-out"
+              >
+                <div className="flex items-center gap-2 mb-2">
+                  {item.icon}
+                  <div>
+                    <h4 className="text-sm font-semibold text-gray-800">{item.title}</h4>
+                    <p className="text-xs text-gray-500">021 123 145 14</p>
+                  </div>
+                </div>
+                <button className="w-full py-1.5 text-xs px-2 rounded-md bg-blue-100 text-blue-700 font-medium hover:bg-blue-200 transition">
+                  {item.action}
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Right Side Image */}
+        <div className="flex justify-center">
+          <img
+            src="property2.jpeg"
+            alt="Contact"
+            className="rounded-t-[400px] w-[400px] h-[480px] shadow-lg"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
