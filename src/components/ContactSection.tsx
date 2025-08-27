@@ -1,11 +1,12 @@
 import { Phone, MessageSquare, Video, Mail } from "lucide-react";
+import Image from "next/image";
 
 export default function ContactSection() {
   return (
     <section id="contact" className="w-full bg-white py-16 px-4 md:px-10 lg:px-20">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
         
-        {/* Left Content */}
+       
         <div>
           <h2 className="text-orange-400 font-bold text-base mb-2">Our Contact Us</h2>
           <h2 className="text-2xl md:text-3xl font-extrabold text-blue-950 mb-3">
@@ -16,13 +17,13 @@ export default function ContactSection() {
             We believe a good place to live can make your life better.
           </p>
 
-          {/* Contact Cards */}
+        
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {[
-              { icon: <Phone className="text-blue-600 w-2 h-2" />, title: "Call", action: "Call now" },
-              { icon: <MessageSquare className="text-blue-600 w-2 h-2" />, title: "Chat", action: "Chat now" },
-              { icon: <Video className="text-blue-600 w-2 h-2" />, title: "Video Call", action: "Video Call now" },
-              { icon: <Mail className="text-blue-600 w-2 h-2" />, title: "Message", action: "Message now" },
+              { icon: <Phone className="text-blue-600 w-5 h-5" />, title: "Call", action: "Call now" },
+              { icon: <MessageSquare className="text-blue-600 w-5 h-5" />, title: "Chat", action: "Chat now" },
+              { icon: <Video className="text-blue-600 w-5 h-5" />, title: "Video Call", action: "Video Call now" },
+              { icon: <Mail className="text-blue-600 w-5 h-5" />, title: "Message", action: "Message now" },
             ].map((item, i) => (
               <div
                 key={i}
@@ -43,12 +44,14 @@ export default function ContactSection() {
           </div>
         </div>
 
-        {/* Right Side Image */}
+        
         <div className="flex justify-center">
-          <img
-            src="property2.jpeg"
+          <Image
+            src="/property2.jpeg"
             alt="Contact"
-            className="rounded-t-[400px] w-[400px] h-[480px] shadow-lg"
+            width={400}
+            height={480}
+            className="rounded-t-[400px] shadow-lg object-cover"
           />
         </div>
       </div>

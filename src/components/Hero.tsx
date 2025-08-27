@@ -10,7 +10,12 @@ export default function Hero() {
     const [count3, setCount3] = useState(20);
 
     useEffect(() => {
-        const animateCounter = (target: number, setter: any, duration = 2000) => {
+        // Properly typed animateCounter
+        const animateCounter = (
+            target: number,
+            setter: React.Dispatch<React.SetStateAction<number>>,
+            duration = 2000
+        ) => {
             let start = 0;
             const step = target / (duration / 20);
 
@@ -34,7 +39,7 @@ export default function Hero() {
         <section className="relative bg-[#19191a] text-white">
             <div className="mx-auto max-w-7xl px-6 lg:px-20 py-16 lg:py-20 flex flex-col lg:flex-row items-center lg:items-start gap-16">
 
-
+                {/* Left content */}
                 <motion.div
                     initial={{ opacity: 0, y: 80 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -53,11 +58,11 @@ export default function Hero() {
                     </h1>
 
                     <p className="mt-6 leading-snug text-white/70">
-                        Find a variety of properties that suit you very easily
+                        Find a variety of properties that suit you very easily.
                         Forget all difficulties in finding a residence for you.
                     </p>
 
-
+                    {/* Search box */}
                     <div className="mt-12 max-w-xl w-full">
                         <div className="flex items-center overflow-hidden rounded-lg border border-white/10 bg-white shadow-lg">
                             <div className="flex items-center justify-center px-3">
@@ -89,7 +94,7 @@ export default function Hero() {
                         </div>
                     </div>
 
-
+                    {/* Counters */}
                     <div className="mt-10 flex gap-8">
                         <div>
                             <p className="text-3xl ">{count1.toLocaleString()}+</p>
@@ -106,7 +111,7 @@ export default function Hero() {
                     </div>
                 </motion.div>
 
-
+                {/* Right image */}
                 <motion.div
                     initial={{ opacity: 0, x: 120 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -115,7 +120,7 @@ export default function Hero() {
                 >
                     <div className="relative flex justify-center items-center">
                         <div className="overflow-hidden border-4 border-white shadow-xl 
-                                      rounded-t-[400px]  w-[460px] h-[460px]">
+                                      rounded-t-[400px] w-[460px] h-[460px]">
                             <Image
                                 src="/property.jpg"
                                 alt="Our Value"
